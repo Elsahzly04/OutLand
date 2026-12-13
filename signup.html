@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Boreal Outfitters - outdoor clothing and gear / بوريال للمعدات - ملابس ومعدات الهواء الطلق">
+<title data-i18n="title_signup">Boreal Outfitters</title>
+<link rel="icon" href="images/hero.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip"></a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Boreal Outfitters"><span class="dot"></span> Boreal</a>
+    <nav aria-label="Main">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-i18n="nav_home"></a></li>
+      <li><a href="clothing.html" data-i18n="nav_clothing"></a></li>
+      <li><a href="camping.html" data-i18n="nav_camping"></a></li>
+      <li><a href="hiking.html" data-i18n="nav_hiking"></a></li>
+      <li><a href="about.html" data-i18n="nav_about"></a></li>
+      <li><a href="contact.html" data-i18n="nav_contact"></a></li>
+      <li><a id="authLink" href="signin.html" data-i18n="nav_signin"></a></li>
+      <li><a href="signup.html" aria-current="page" data-i18n="nav_signup"></a></li>
+    </ul>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Change language">العربية</button>
+      <button class="icon-btn" id="cartBtn" type="button" data-i18n-aria="cart_label" aria-label="Cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="container">
+  <form class="form-wrap" id="signupForm" novalidate>
+    <h1 data-i18n="signup_h"></h1>
+    <p data-i18n="signup_sub"></p>
+    <div class="field"><label for="su-name" data-i18n="lbl_fullname"></label>
+      <input id="su-name" name="name" type="text" autocomplete="name" data-i18n-ph="ph_name" required><div class="error" role="alert"></div></div>
+    <div class="field"><label for="su-email" data-i18n="lbl_email"></label>
+      <input id="su-email" name="email" type="email" autocomplete="email" data-i18n-ph="ph_email" required><div class="error" role="alert"></div></div>
+    <div class="field"><label for="su-phone" data-i18n="lbl_phone"></label>
+      <input id="su-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" data-i18n-ph="ph_phone"></div>
+    <div class="field"><label for="su-pass" data-i18n="lbl_password"></label>
+      <input id="su-pass" name="password" type="password" autocomplete="new-password" data-i18n-ph="ph_newpass" required>
+      <div class="strength" aria-hidden="true"><span></span></div><small class="strength-label"></small>
+      <div class="error" role="alert"></div></div>
+    <div class="field"><label for="su-confirm" data-i18n="lbl_confirm"></label>
+      <input id="su-confirm" name="confirm" type="password" autocomplete="new-password" required><div class="error" role="alert"></div></div>
+    <div class="field"><label class="checkbox"><input type="checkbox" name="agree"> <span data-i18n="agree"></span></label><div class="error" role="alert"></div></div>
+    <button class="btn btn-block" type="submit" data-i18n="btn_signup"></button>
+    <div class="form-msg" role="status"></div>
+    <p class="form-alt"><span data-i18n="have_account"></span> <a href="signin.html" data-i18n="signin_link"></a></p>
+  </form>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h3 data-i18n="f_about_h"></h3><p data-i18n="f_about_p"></p></div>
+      <div><h3 data-i18n="f_links_h"></h3><ul>
+        <li><a href="index.html" data-i18n="nav_home"></a></li>
+        <li><a href="about.html" data-i18n="nav_about"></a></li>
+        <li><a href="contact.html" data-i18n="nav_contact"></a></li>
+        <li><a href="signin.html" data-i18n="nav_signin"></a></li>
+        <li><a href="signup.html" data-i18n="nav_signup"></a></li></ul></div>
+      <div><h3 data-i18n="f_cat_h"></h3><ul>
+        <li><a href="clothing.html" data-i18n="nav_clothing"></a></li>
+        <li><a href="camping.html" data-i18n="nav_camping"></a></li>
+        <li><a href="hiking.html" data-i18n="nav_hiking"></a></li></ul></div>
+      <div><h3 data-i18n="f_contact_h"></h3><ul>
+        <li data-i18n="info_addr"></li><li dir="ltr" data-i18n="info_phone"></li><li>support@boreal-outfitters.example</li></ul></div>
+    </div>
+    <p class="copyright"><span class="copyright-text"></span></p>
+  </div>
+</footer>
+</body>
+</html>

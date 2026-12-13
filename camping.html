@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Boreal Outfitters - outdoor clothing and gear / بوريال للمعدات - ملابس ومعدات الهواء الطلق">
+<title data-i18n="title_camping">Boreal Outfitters</title>
+<link rel="icon" href="images/hero.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip"></a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Boreal Outfitters"><span class="dot"></span> Boreal</a>
+    <nav aria-label="Main">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-i18n="nav_home"></a></li>
+      <li><a href="clothing.html" data-i18n="nav_clothing"></a></li>
+      <li><a href="camping.html" aria-current="page" data-i18n="nav_camping"></a></li>
+      <li><a href="hiking.html" data-i18n="nav_hiking"></a></li>
+      <li><a href="about.html" data-i18n="nav_about"></a></li>
+      <li><a href="contact.html" data-i18n="nav_contact"></a></li>
+      <li><a id="authLink" href="signin.html" data-i18n="nav_signin"></a></li>
+      <li><a href="signup.html" data-i18n="nav_signup"></a></li>
+    </ul>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Change language">العربية</button>
+      <button class="icon-btn" id="cartBtn" type="button" data-i18n-aria="cart_label" aria-label="Cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="page-banner"><div class="container">
+  <div class="breadcrumb"><a href="index.html" data-i18n="breadcrumb_home"></a> / <span data-i18n="camping_h"></span></div>
+  <h1 data-i18n="camping_h"></h1>
+  <p data-i18n="camping_sub"></p>
+</div></div>
+<section>
+  <div class="container cards">
+    <article class="card">
+      <img src="images/tent.svg" alt="" data-i18n-alt="p_tent" width="600" height="450" loading="lazy">
+      <div class="card-body">
+        <span class="badge" data-i18n="tag_best"></span>
+        <h3 data-i18n="p_tent"></h3>
+        <p data-i18n="p_tent_d"></p>
+        <span class="price" data-price="3800"></span>
+        <button class="btn" type="button" data-add="tent" data-price-value="3800" data-i18n="add_cart"></button>
+      </div>
+    </article>
+    <article class="card">
+      <img src="images/sleeping.svg" alt="" data-i18n-alt="p_sleeping" width="600" height="450" loading="lazy">
+      <div class="card-body">
+        
+        <h3 data-i18n="p_sleeping"></h3>
+        <p data-i18n="p_sleeping_d"></p>
+        <span class="price" data-price="2300"></span>
+        <button class="btn" type="button" data-add="sleeping" data-price-value="2300" data-i18n="add_cart"></button>
+      </div>
+    </article>
+    <article class="card">
+      <img src="images/stove.svg" alt="" data-i18n-alt="p_stove" width="600" height="450" loading="lazy">
+      <div class="card-body">
+        <span class="badge" data-i18n="tag_sale"></span>
+        <h3 data-i18n="p_stove"></h3>
+        <p data-i18n="p_stove_d"></p>
+        <span class="price" data-price="650"></span>
+        <button class="btn" type="button" data-add="stove" data-price-value="650" data-i18n="add_cart"></button>
+      </div>
+    </article>
+    <article class="card">
+      <img src="images/headlamp.svg" alt="" data-i18n-alt="p_headlamp" width="600" height="450" loading="lazy">
+      <div class="card-body">
+        <span class="badge" data-i18n="tag_new"></span>
+        <h3 data-i18n="p_headlamp"></h3>
+        <p data-i18n="p_headlamp_d"></p>
+        <span class="price" data-price="480"></span>
+        <button class="btn" type="button" data-add="headlamp" data-price-value="480" data-i18n="add_cart"></button>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h3 data-i18n="f_about_h"></h3><p data-i18n="f_about_p"></p></div>
+      <div><h3 data-i18n="f_links_h"></h3><ul>
+        <li><a href="index.html" data-i18n="nav_home"></a></li>
+        <li><a href="about.html" data-i18n="nav_about"></a></li>
+        <li><a href="contact.html" data-i18n="nav_contact"></a></li>
+        <li><a href="signin.html" data-i18n="nav_signin"></a></li>
+        <li><a href="signup.html" data-i18n="nav_signup"></a></li></ul></div>
+      <div><h3 data-i18n="f_cat_h"></h3><ul>
+        <li><a href="clothing.html" data-i18n="nav_clothing"></a></li>
+        <li><a href="camping.html" data-i18n="nav_camping"></a></li>
+        <li><a href="hiking.html" data-i18n="nav_hiking"></a></li></ul></div>
+      <div><h3 data-i18n="f_contact_h"></h3><ul>
+        <li data-i18n="info_addr"></li><li dir="ltr" data-i18n="info_phone"></li><li>support@boreal-outfitters.example</li></ul></div>
+    </div>
+    <p class="copyright"><span class="copyright-text"></span></p>
+  </div>
+</footer>
+</body>
+</html>

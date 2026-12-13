@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Boreal Outfitters - outdoor clothing and gear / بوريال للمعدات - ملابس ومعدات الهواء الطلق">
+<title data-i18n="title_about">Boreal Outfitters</title>
+<link rel="icon" href="images/hero.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip"></a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Boreal Outfitters"><span class="dot"></span> Boreal</a>
+    <nav aria-label="Main">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-i18n="nav_home"></a></li>
+      <li><a href="clothing.html" data-i18n="nav_clothing"></a></li>
+      <li><a href="camping.html" data-i18n="nav_camping"></a></li>
+      <li><a href="hiking.html" data-i18n="nav_hiking"></a></li>
+      <li><a href="about.html" aria-current="page" data-i18n="nav_about"></a></li>
+      <li><a href="contact.html" data-i18n="nav_contact"></a></li>
+      <li><a id="authLink" href="signin.html" data-i18n="nav_signin"></a></li>
+      <li><a href="signup.html" data-i18n="nav_signup"></a></li>
+    </ul>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Change language">العربية</button>
+      <button class="icon-btn" id="cartBtn" type="button" data-i18n-aria="cart_label" aria-label="Cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="page-banner"><div class="container">
+  <div class="breadcrumb"><a href="index.html" data-i18n="breadcrumb_home"></a> / <span data-i18n="about_h"></span></div>
+  <h1 data-i18n="about_h"></h1>
+  <p data-i18n="about_sub"></p>
+</div></div>
+<section>
+  <div class="container split">
+    <div>
+      <h2 data-i18n="about_story_h"></h2>
+      <p data-i18n="about_story_p1"></p>
+      <p data-i18n="about_story_p2"></p>
+      <h2 data-i18n="about_mission_h"></h2>
+      <p data-i18n="about_mission_p"></p>
+    </div>
+    <img src="images/about.svg" alt="" data-i18n-alt="about_h" width="600" height="450">
+  </div>
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><strong>5,000+</strong><span data-i18n="stat1"></span></div>
+      <div class="stat"><strong>120+</strong><span data-i18n="stat2"></span></div>
+      <div class="stat"><strong>27</strong><span data-i18n="stat3"></span></div>
+      <div class="stat"><strong>3</strong><span data-i18n="stat4"></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h3 data-i18n="f_about_h"></h3><p data-i18n="f_about_p"></p></div>
+      <div><h3 data-i18n="f_links_h"></h3><ul>
+        <li><a href="index.html" data-i18n="nav_home"></a></li>
+        <li><a href="about.html" data-i18n="nav_about"></a></li>
+        <li><a href="contact.html" data-i18n="nav_contact"></a></li>
+        <li><a href="signin.html" data-i18n="nav_signin"></a></li>
+        <li><a href="signup.html" data-i18n="nav_signup"></a></li></ul></div>
+      <div><h3 data-i18n="f_cat_h"></h3><ul>
+        <li><a href="clothing.html" data-i18n="nav_clothing"></a></li>
+        <li><a href="camping.html" data-i18n="nav_camping"></a></li>
+        <li><a href="hiking.html" data-i18n="nav_hiking"></a></li></ul></div>
+      <div><h3 data-i18n="f_contact_h"></h3><ul>
+        <li data-i18n="info_addr"></li><li dir="ltr" data-i18n="info_phone"></li><li>support@boreal-outfitters.example</li></ul></div>
+    </div>
+    <p class="copyright"><span class="copyright-text"></span></p>
+  </div>
+</footer>
+</body>
+</html>

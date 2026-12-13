@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Boreal Outfitters - outdoor clothing and gear / بوريال للمعدات - ملابس ومعدات الهواء الطلق">
+<title data-i18n="title_home">Boreal Outfitters</title>
+<link rel="icon" href="images/hero.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip"></a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Boreal Outfitters"><span class="dot"></span> Boreal</a>
+    <nav aria-label="Main">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" aria-current="page" data-i18n="nav_home"></a></li>
+      <li><a href="clothing.html" data-i18n="nav_clothing"></a></li>
+      <li><a href="camping.html" data-i18n="nav_camping"></a></li>
+      <li><a href="hiking.html" data-i18n="nav_hiking"></a></li>
+      <li><a href="about.html" data-i18n="nav_about"></a></li>
+      <li><a href="contact.html" data-i18n="nav_contact"></a></li>
+      <li><a id="authLink" href="signin.html" data-i18n="nav_signin"></a></li>
+      <li><a href="signup.html" data-i18n="nav_signup"></a></li>
+    </ul>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Change language">العربية</button>
+      <button class="icon-btn" id="cartBtn" type="button" data-i18n-aria="cart_label" aria-label="Cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="container grid">
+    <div>
+      <h1 data-i18n="hero_title"></h1>
+      <p data-i18n="hero_text"></p>
+      <div class="hero-actions">
+        <a class="btn" href="clothing.html" data-i18n="hero_cta1"></a>
+        <a class="btn btn-outline" href="signup.html" data-i18n="hero_cta2"></a>
+      </div>
+    </div>
+    <img src="images/hero.svg" alt="" data-i18n-alt="hero_cta1" width="600" height="450">
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title"><h2 data-i18n="cat_title"></h2><p data-i18n="cat_sub"></p></div>
+    <div class="cards">
+    <a class="card category-card" href="clothing.html">
+      <img src="images/sweater.svg" alt="" data-i18n-alt="cat_clothing" width="600" height="450" loading="lazy">
+      <div class="card-body"><h3 data-i18n="cat_clothing"></h3><p data-i18n="cat_clothing_d"></p><span class="link-more" data-i18n="shop_now"></span></div>
+    </a>
+    <a class="card category-card" href="camping.html">
+      <img src="images/tent.svg" alt="" data-i18n-alt="cat_camping" width="600" height="450" loading="lazy">
+      <div class="card-body"><h3 data-i18n="cat_camping"></h3><p data-i18n="cat_camping_d"></p><span class="link-more" data-i18n="shop_now"></span></div>
+    </a>
+    <a class="card category-card" href="hiking.html">
+      <img src="images/backpack.svg" alt="" data-i18n-alt="cat_hiking" width="600" height="450" loading="lazy">
+      <div class="card-body"><h3 data-i18n="cat_hiking"></h3><p data-i18n="cat_hiking_d"></p><span class="link-more" data-i18n="shop_now"></span></div>
+    </a>
+    </div>
+  </div>
+</section>
+
+<section class="alt-bg">
+  <div class="container">
+    <div class="section-title"><h2 data-i18n="feat_title"></h2></div>
+    <div class="features">
+      <div class="feature"><div class="ico" aria-hidden="true">🚚</div><h3 data-i18n="feat1_t"></h3><p data-i18n="feat1_d"></p></div>
+      <div class="feature"><div class="ico" aria-hidden="true">🔒</div><h3 data-i18n="feat2_t"></h3><p data-i18n="feat2_d"></p></div>
+      <div class="feature"><div class="ico" aria-hidden="true">↩️</div><h3 data-i18n="feat3_t"></h3><p data-i18n="feat3_d"></p></div>
+      <div class="feature"><div class="ico" aria-hidden="true">💬</div><h3 data-i18n="feat4_t"></h3><p data-i18n="feat4_d"></p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title"><h2 data-i18n="media_title"></h2><p data-i18n="media_sub"></p></div>
+    <div class="media-grid">
+      <div class="media-box">
+        <h3 data-i18n="video_h"></h3><p data-i18n="video_d"></p>
+        <video controls preload="metadata" width="640" height="360">
+          <source src="media/promo.mp4" type="video/mp4">
+          <span data-i18n="no_video"></span>
+        </video>
+      </div>
+      <div class="media-box">
+        <h3 data-i18n="audio_h"></h3><p data-i18n="audio_d"></p>
+        <audio controls preload="none">
+          <source src="media/ambient.mp3" type="audio/mpeg">
+          <span data-i18n="no_audio"></span>
+        </audio>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h3 data-i18n="f_about_h"></h3><p data-i18n="f_about_p"></p></div>
+      <div><h3 data-i18n="f_links_h"></h3><ul>
+        <li><a href="index.html" data-i18n="nav_home"></a></li>
+        <li><a href="about.html" data-i18n="nav_about"></a></li>
+        <li><a href="contact.html" data-i18n="nav_contact"></a></li>
+        <li><a href="signin.html" data-i18n="nav_signin"></a></li>
+        <li><a href="signup.html" data-i18n="nav_signup"></a></li></ul></div>
+      <div><h3 data-i18n="f_cat_h"></h3><ul>
+        <li><a href="clothing.html" data-i18n="nav_clothing"></a></li>
+        <li><a href="camping.html" data-i18n="nav_camping"></a></li>
+        <li><a href="hiking.html" data-i18n="nav_hiking"></a></li></ul></div>
+      <div><h3 data-i18n="f_contact_h"></h3><ul>
+        <li data-i18n="info_addr"></li><li dir="ltr" data-i18n="info_phone"></li><li>support@boreal-outfitters.example</li></ul></div>
+    </div>
+    <p class="copyright"><span class="copyright-text"></span></p>
+  </div>
+</footer>
+</body>
+</html>
