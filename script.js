@@ -1,5 +1,5 @@
 /* ==========================================================
-   Boreal Outfitters - single JavaScript file for all pages
+   Outland - single JavaScript file for all pages
    1) Language switch (English / Arabic, with RTL)
    2) Cart counter + toast messages
    3) Mobile menu
@@ -27,12 +27,12 @@ const I18N = {
     // home
                 hero_cta2: "Join us for free",
     cat_title: "Shop by category",
-                    feat_title: "Why choose Boreal?",
+                    feat_title: "Why choose Outland?",
     feat1_t: "Fast delivery", feat1_d: "Orders arrive within 2 to 4 days.",
     feat2_t: "Secure payment", feat2_d: "Pay online or when you receive your order.",
     feat3_t: "14-day returns", feat3_d: "Changed your mind? Return it easily.",
     feat4_t: "24/7 support", feat4_d: "Our team is always ready to help you.",
-    media_title: "Meet Boreal",
+    media_title: "Meet Outland",
     media_sub: "Watch our short intro and listen to the music that plays in our stores.",
     video_h: "Our intro video",         no_video: "Your browser does not support the video tag.",
     no_audio: "Your browser does not support the audio tag.",
@@ -41,27 +41,27 @@ const I18N = {
                                                     tag_new: "New", tag_best: "Best seller", tag_sale: "Sale",
 
     // about
-    title_about: "About Us - Boreal Outfitters", about_h: "About Us", about_sub: "Who we are and what we believe in.",
+    title_about: "About Us - Outland", about_h: "About Us", about_sub: "Who we are and what we believe in.",
     about_story_h: "Our story",
             about_mission_h: "Our mission",
         stat1: "Happy customers", stat2: "Products", stat3: "Cities served", stat4: "Years of experience",
 
     // contact
-    title_contact: "Contact Us - Boreal Outfitters", contact_h: "Contact Us", contact_sub: "Questions, ideas or feedback? We would love to hear from you.",
+    title_contact: "Contact Us - Outland", contact_h: "Contact Us", contact_sub: "Questions, ideas or feedback? We would love to hear from you.",
     lbl_name: "Your name", lbl_email: "Email address", lbl_subject: "Subject", lbl_message: "Message",
     ph_name: "Ahmed Ali", ph_email: "you@example.com", ph_subject: "How can we help?", ph_message: "Write your message here...",
     send: "Send message",
     info_h: "Get in touch",
-    info_addr: "12 Tahrir Street, Cairo, Egypt", info_phone: "+20 100 000 0000", info_mail: "support@boreal-outfitters.example",
+    info_addr: "12 Tahrir Street, Cairo, Egypt", info_phone: "+20 100 000 0000", info_mail: "support@outland.example",
     info_hours: "Sat - Thu, 9:00 AM - 9:00 PM",
     msg_contact_ok: "Thank you! Your message was sent. We will reply soon.",
 
     // sign in / up
-    title_signin: "Sign In - Boreal Outfitters", signin_h: "Welcome back", signin_sub: "Sign in to your Boreal account.",
+    title_signin: "Sign In - Outland", signin_h: "Welcome back", signin_sub: "Sign in to your Outland account.",
     lbl_password: "Password", lbl_confirm: "Confirm password", lbl_remember: "Remember me",
     ph_password: "Your password",
     btn_signin: "Sign in", no_account: "Don't have an account?", signup_link: "Sign up",
-    title_signup: "Sign Up - Boreal Outfitters", signup_h: "Create your account", signup_sub: "Join Boreal and enjoy a faster checkout.",
+    title_signup: "Sign Up - Outland", signup_h: "Create your account", signup_sub: "Join Outland and enjoy a faster checkout.",
     lbl_fullname: "Full name", lbl_phone: "Phone number (optional)", ph_phone: "01xxxxxxxxx", ph_newpass: "At least 8 characters",
     agree: "I agree to the terms and privacy policy.",
     btn_signup: "Create account", have_account: "Already have an account?", signin_link: "Sign in",
@@ -82,11 +82,11 @@ const I18N = {
     msg_signout: "You have signed out.",
 
     // footer
-    f_about_h: "Boreal Outfitters",     f_links_h: "Quick links", f_cat_h: "Categories", f_contact_h: "Contact",
-    f_rights: "© {y} Boreal Outfitters. All rights reserved. (Student project)",
+    f_about_h: "Outland",     f_links_h: "Quick links", f_cat_h: "Categories", f_contact_h: "Contact",
+    f_rights: "© {y} Outland. All rights reserved. (Student project)",
     // ---- Outdoor store content ----
     nav_clothing: "Apparel", nav_camping: "Camping Gear", nav_hiking: "Hiking & Packs",
-    title_home: "Boreal Outfitters - Outdoor Clothing & Gear",
+    title_home: "Outland - Outdoor Clothing & Gear",
     hero_title: "Made for the <span>wild</span>",
     hero_text: "Wool sweaters, warm jackets, tents and trail gear built for cold mornings, long hikes and nights by the fire. Durable, repairable and priced fairly.",
     hero_cta1: "Explore apparel",
@@ -94,11 +94,11 @@ const I18N = {
     cat_clothing: "Apparel", cat_clothing_d: "Wool sweaters, fleece, down jackets and beanies for real cold.",
     cat_camping: "Camping Gear", cat_camping_d: "Tents, sleeping bags, stoves and lights for nights outside.",
     cat_hiking: "Hiking & Packs", cat_hiking_d: "Backpacks, boots, bottles and poles for the long trail.",
-    video_d: "A short look at life outdoors with Boreal.",
+    video_d: "A short look at life outdoors with Outland.",
     audio_h: "Trail ambience", audio_d: "Calm background music for planning your next trip.",
-    title_clothing: "Apparel - Boreal Outfitters", clothing_h: "Apparel", clothing_sub: "Layers that keep you warm, dry and comfortable outside.",
-    title_camping: "Camping Gear - Boreal Outfitters", camping_h: "Camping Gear", camping_sub: "Everything you need to set up camp and stay comfortable.",
-    title_hiking: "Hiking & Packs - Boreal Outfitters", hiking_h: "Hiking & Packs", hiking_sub: "Carry more, walk further and stay hydrated on the trail.",
+    title_clothing: "Apparel - Outland", clothing_h: "Apparel", clothing_sub: "Layers that keep you warm, dry and comfortable outside.",
+    title_camping: "Camping Gear - Outland", camping_h: "Camping Gear", camping_sub: "Everything you need to set up camp and stay comfortable.",
+    title_hiking: "Hiking & Packs - Outland", hiking_h: "Hiking & Packs", hiking_sub: "Carry more, walk further and stay hydrated on the trail.",
     p_sweater: "Alaskan Wool Sweater", p_sweater_d: "Chunky cable-knit wool blend with a roll neck. Warm on frozen mornings.",
     p_fleece: "Mountain Fleece Jacket", p_fleece_d: "Soft, light and quick-drying mid layer with a chest pocket.",
     p_puffer: "Down Puffer Jacket", p_puffer_d: "Warm insulated jacket that packs small into its own pocket.",
@@ -111,7 +111,7 @@ const I18N = {
     p_boots: "Waterproof Hiking Boots", p_boots_d: "Grippy sole and ankle support for rocky or wet trails.",
     p_bottle: "Insulated Steel Bottle", p_bottle_d: "Keeps drinks cold for 24 hours or hot for 12.",
     p_poles: "Trekking Poles (pair)", p_poles_d: "Adjustable aluminium poles that take weight off your knees.",
-    about_story_p1: "Boreal started in 2024 when three friends who spent every weekend outdoors could not find honest, long-lasting gear at a fair price. So we began selecting it ourselves.",
+    about_story_p1: "Outland started in 2024 when three friends who spent every weekend outdoors could not find honest, long-lasting gear at a fair price. So we began selecting it ourselves.",
     about_story_p2: "Today we outfit hikers, campers and weekend adventurers across Egypt, and we test every product before we sell it.",
     about_mission_p: "To get more people outside with gear that lasts, is easy to repair and respects the places we love.",
     f_about_p: "Outdoor clothing and gear built to last, for people who love the wild."
@@ -131,37 +131,37 @@ const I18N = {
 
                 hero_cta2: "انضم إلينا مجاناً",
     cat_title: "تسوق حسب القسم",
-                    feat_title: "لماذا بوريال؟",
+                    feat_title: "لماذا أوتلاند؟",
     feat1_t: "توصيل سريع", feat1_d: "تصلك الطلبات خلال 2 إلى 4 أيام.",
     feat2_t: "دفع آمن", feat2_d: "ادفع أونلاين أو عند الاستلام.",
     feat3_t: "إرجاع خلال 14 يوماً", feat3_d: "غيّرت رأيك؟ أرجع المنتج بسهولة.",
     feat4_t: "دعم على مدار الساعة", feat4_d: "فريقنا جاهز دائماً لمساعدتك.",
-    media_title: "تعرّف على بوريال",
+    media_title: "تعرّف على أوتلاند",
     media_sub: "شاهد مقدمتنا القصيرة واستمع إلى الموسيقى التي تُعزف في متاجرنا.",
     video_h: "فيديو التعريف",         no_video: "متصفحك لا يدعم تشغيل الفيديو.",
     no_audio: "متصفحك لا يدعم تشغيل الصوت.",
 
                                                     tag_new: "جديد", tag_best: "الأكثر مبيعاً", tag_sale: "تخفيض",
 
-    title_about: "من نحن - بوريال للمعدات", about_h: "من نحن", about_sub: "من نحن وما الذي نؤمن به.",
+    title_about: "من نحن - أوتلاند", about_h: "من نحن", about_sub: "من نحن وما الذي نؤمن به.",
     about_story_h: "قصتنا",
             about_mission_h: "مهمتنا",
         stat1: "عميل سعيد", stat2: "منتج", stat3: "مدن نخدمها", stat4: "سنوات من الخبرة",
 
-    title_contact: "اتصل بنا - بوريال للمعدات", contact_h: "اتصل بنا", contact_sub: "عندك سؤال أو فكرة أو ملاحظة؟ يسعدنا أن نسمع منك.",
+    title_contact: "اتصل بنا - أوتلاند", contact_h: "اتصل بنا", contact_sub: "عندك سؤال أو فكرة أو ملاحظة؟ يسعدنا أن نسمع منك.",
     lbl_name: "الاسم", lbl_email: "البريد الإلكتروني", lbl_subject: "الموضوع", lbl_message: "الرسالة",
     ph_name: "أحمد علي", ph_email: "you@example.com", ph_subject: "كيف يمكننا مساعدتك؟", ph_message: "اكتب رسالتك هنا...",
     send: "إرسال الرسالة",
     info_h: "تواصل معنا",
-    info_addr: "12 شارع التحرير، القاهرة، مصر", info_phone: "‎+20 100 000 0000", info_mail: "support@boreal-outfitters.example",
+    info_addr: "12 شارع التحرير، القاهرة، مصر", info_phone: "‎+20 100 000 0000", info_mail: "support@outland.example",
     info_hours: "السبت - الخميس، 9 ص - 9 م",
     msg_contact_ok: "شكراً لك! تم إرسال رسالتك وسنرد عليك قريباً.",
 
-    title_signin: "تسجيل الدخول - بوريال للمعدات", signin_h: "أهلاً بعودتك", signin_sub: "سجّل الدخول إلى حسابك في بوريال.",
+    title_signin: "تسجيل الدخول - أوتلاند", signin_h: "أهلاً بعودتك", signin_sub: "سجّل الدخول إلى حسابك في أوتلاند.",
     lbl_password: "كلمة المرور", lbl_confirm: "تأكيد كلمة المرور", lbl_remember: "تذكرني",
     ph_password: "كلمة المرور",
     btn_signin: "تسجيل الدخول", no_account: "ليس لديك حساب؟", signup_link: "أنشئ حساباً",
-    title_signup: "إنشاء حساب - بوريال للمعدات", signup_h: "أنشئ حسابك", signup_sub: "انضم إلى بوريال واستمتع بإتمام الشراء بسرعة.",
+    title_signup: "إنشاء حساب - أوتلاند", signup_h: "أنشئ حسابك", signup_sub: "انضم إلى أوتلاند واستمتع بإتمام الشراء بسرعة.",
     lbl_fullname: "الاسم الكامل", lbl_phone: "رقم الهاتف (اختياري)", ph_phone: "01xxxxxxxxx", ph_newpass: "8 أحرف على الأقل",
     agree: "أوافق على الشروط وسياسة الخصوصية.",
     btn_signup: "إنشاء الحساب", have_account: "لديك حساب بالفعل؟", signin_link: "سجّل الدخول",
@@ -180,11 +180,11 @@ const I18N = {
     msg_signin_bad: "البريد أو كلمة المرور غير صحيحة.",
     msg_signout: "تم تسجيل الخروج.",
 
-    f_about_h: "بوريال للمعدات",     f_links_h: "روابط سريعة", f_cat_h: "الأقسام", f_contact_h: "تواصل معنا",
-    f_rights: "© {y} بوريال للمعدات. جميع الحقوق محفوظة. (مشروع طلابي)",
+    f_about_h: "أوتلاند",     f_links_h: "روابط سريعة", f_cat_h: "الأقسام", f_contact_h: "تواصل معنا",
+    f_rights: "© {y} أوتلاند. جميع الحقوق محفوظة. (مشروع طلابي)",
     // ---- محتوى متجر المعدات الخارجية ----
     nav_clothing: "ملابس", nav_camping: "معدات التخييم", nav_hiking: "هايكنج وحقائب",
-    title_home: "بوريال للمعدات - ملابس ومعدات الهواء الطلق",
+    title_home: "أوتلاند - ملابس ومعدات الهواء الطلق",
     hero_title: "صُنع <span>للبراري</span>",
     hero_text: "سويترات صوف وجاكيتات دافئة وخيام ومعدات رحلات للصباحات الباردة والمسارات الطويلة وليالي النار. متينة وقابلة للإصلاح وبسعر عادل.",
     hero_cta1: "اكتشف الملابس",
@@ -192,11 +192,11 @@ const I18N = {
     cat_clothing: "ملابس", cat_clothing_d: "سويترات صوف وفليس وجاكيتات ريش وقبعات للبرد الحقيقي.",
     cat_camping: "معدات التخييم", cat_camping_d: "خيام وأكياس نوم وسخانات وإضاءة لليالي في العراء.",
     cat_hiking: "هايكنج وحقائب", cat_hiking_d: "حقائب ظهر وأحذية وزجاجات وعصي للمسار الطويل.",
-    video_d: "نظرة سريعة على الحياة في الهواء الطلق مع بوريال.",
+    video_d: "نظرة سريعة على الحياة في الهواء الطلق مع أوتلاند.",
     audio_h: "أجواء المسار", audio_d: "موسيقى هادئة وأنت تخطط لرحلتك القادمة.",
-    title_clothing: "ملابس - بوريال للمعدات", clothing_h: "ملابس", clothing_sub: "طبقات تبقيك دافئاً وجافاً ومرتاحاً في الخارج.",
-    title_camping: "معدات التخييم - بوريال للمعدات", camping_h: "معدات التخييم", camping_sub: "كل ما تحتاجه لإقامة المخيم والراحة فيه.",
-    title_hiking: "هايكنج وحقائب - بوريال للمعدات", hiking_h: "هايكنج وحقائب", hiking_sub: "احمل أكثر وامشِ أبعد وابقَ مرتوياً على المسار.",
+    title_clothing: "ملابس - أوتلاند", clothing_h: "ملابس", clothing_sub: "طبقات تبقيك دافئاً وجافاً ومرتاحاً في الخارج.",
+    title_camping: "معدات التخييم - أوتلاند", camping_h: "معدات التخييم", camping_sub: "كل ما تحتاجه لإقامة المخيم والراحة فيه.",
+    title_hiking: "هايكنج وحقائب - أوتلاند", hiking_h: "هايكنج وحقائب", hiking_sub: "احمل أكثر وامشِ أبعد وابقَ مرتوياً على المسار.",
     p_sweater: "سويتر صوف ألاسكا", p_sweater_d: "صوف سميك بنقشة الضفائر ورقبة عالية. دافئ في الصباحات المتجمدة.",
     p_fleece: "جاكيت فليس جبلي", p_fleece_d: "طبقة وسطى ناعمة وخفيفة وسريعة الجفاف بجيب على الصدر.",
     p_puffer: "جاكيت ريش بافر", p_puffer_d: "جاكيت مبطن دافئ يُطوى بحجم صغير داخل جيبه.",
@@ -209,7 +209,7 @@ const I18N = {
     p_boots: "حذاء هايكنج مقاوم للماء", p_boots_d: "نعل ثابت وحماية للكاحل للمسارات الصخرية أو الرطبة.",
     p_bottle: "زجاجة ستانلس معزولة", p_bottle_d: "تحفظ المشروبات باردة 24 ساعة أو ساخنة 12 ساعة.",
     p_poles: "عصي مشي (زوج)", p_poles_d: "عصي ألومنيوم قابلة للتعديل تخفف الحمل عن ركبتيك.",
-    about_story_p1: "بدأت بوريال عام 2024 حين لم يجد ثلاثة أصدقاء يقضون كل عطلة أسبوع في الطبيعة معدات صادقة تدوم طويلاً بسعر عادل، فبدأنا نختارها بأنفسنا.",
+    about_story_p1: "بدأت أوتلاند عام 2024 حين لم يجد ثلاثة أصدقاء يقضون كل عطلة أسبوع في الطبيعة معدات صادقة تدوم طويلاً بسعر عادل، فبدأنا نختارها بأنفسنا.",
     about_story_p2: "واليوم نجهّز المتنزهين والمخيّمين ومحبي المغامرات في أنحاء مصر، ونجرّب كل منتج قبل أن نبيعه.",
     about_mission_p: "أن نخرج بعدد أكبر من الناس إلى الطبيعة بمعدات تدوم وسهلة الإصلاح وتحترم الأماكن التي نحبها.",
     f_about_p: "ملابس ومعدات للهواء الطلق صُنعت لتدوم، لمحبي البراري."
@@ -222,7 +222,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } },
   del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
 };
-let currentLang = store.get("boreal_lang", (navigator.language || "en").toLowerCase().startsWith("ar") ? "ar" : "en");
+let currentLang = store.get("outland_lang", (navigator.language || "en").toLowerCase().startsWith("ar") ? "ar" : "en");
 if (!I18N[currentLang]) currentLang = "en";
 
 function t(key, vars) {
@@ -252,7 +252,7 @@ function toast(msg) {
 /* ---------------- 2) Apply language ---------------- */
 function applyLanguage(lang) {
   currentLang = lang;
-  store.set("boreal_lang", lang);
+  store.set("outland_lang", lang);
   const html = document.documentElement;
   html.lang = lang;
   html.dir = lang === "ar" ? "rtl" : "ltr";
@@ -271,7 +271,7 @@ function applyLanguage(lang) {
 
 /* ---------------- Cart ---------------- */
 function getCart() {
-  try { return JSON.parse(store.get("boreal_cart", "[]")) || []; } catch (e) { return []; }
+  try { return JSON.parse(store.get("outland_cart", "[]")) || []; } catch (e) { return []; }
 }
 function updateCartCount() {
   const el = document.getElementById("cartCount");
@@ -282,7 +282,7 @@ function setupCart() {
     btn.addEventListener("click", () => {
       const cart = getCart();
       cart.push({ id: btn.dataset.add, price: Number(btn.dataset.priceValue) });
-      store.set("boreal_cart", JSON.stringify(cart));
+      store.set("outland_cart", JSON.stringify(cart));
       updateCartCount();
       toast(t("added"));
     });
@@ -297,7 +297,7 @@ function setupCart() {
 }
 
 /* ---------------- Auth state in nav ---------------- */
-function currentUser() { return store.get("boreal_session", null); }
+function currentUser() { return store.get("outland_session", null); }
 function updateAuthLink() {
   const link = document.getElementById("authLink");
   if (!link) return;
@@ -311,7 +311,7 @@ function setupAuthLink() {
   link.addEventListener("click", e => {
     if (currentUser()) {
       e.preventDefault();
-      store.del("boreal_session");
+      store.del("outland_session");
       updateAuthLink();
       toast(t("msg_signout"));
     }
@@ -364,7 +364,7 @@ async function hash(text) {
   } catch (e) { /* fall through */ }
   return btoa(unescape(encodeURIComponent(text)));
 }
-function getUsers() { try { return JSON.parse(store.get("boreal_users", "[]")) || []; } catch (e) { return []; } }
+function getUsers() { try { return JSON.parse(store.get("outland_users", "[]")) || []; } catch (e) { return []; } }
 
 function checks(form) {
   return {
@@ -435,7 +435,7 @@ function setupForms() {
       const users = getUsers();
       if (users.some(u => u.email === email)) { showMsg(signup, "bad", "msg_exists"); return; }
       users.push({ name: signup.elements.name.value.trim(), email, pass: await hash(signup.elements.password.value) });
-      store.set("boreal_users", JSON.stringify(users));
+      store.set("outland_users", JSON.stringify(users));
       showMsg(signup, "ok", "msg_signup_ok");
       setTimeout(() => { window.location.href = "signin.html"; }, 1500);
     });
@@ -450,7 +450,7 @@ function setupForms() {
       const pass = await hash(signin.elements.password.value);
       const user = getUsers().find(u => u.email === email && u.pass === pass);
       if (!user) { showMsg(signin, "bad", "msg_signin_bad"); return; }
-      store.set("boreal_session", user.name);
+      store.set("outland_session", user.name);
       showMsg(signin, "ok", "msg_signin_ok", { name: user.name });
       setTimeout(() => { window.location.href = "index.html"; }, 1400);
     });
