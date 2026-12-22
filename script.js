@@ -114,7 +114,17 @@ const I18N = {
     about_story_p1: "Outland started in 2024 when three friends who spent every weekend outdoors could not find honest, long-lasting gear at a fair price. So we began selecting it ourselves.",
     about_story_p2: "Today we outfit hikers, campers and weekend adventurers across Egypt, and we test every product before we sell it.",
     about_mission_p: "To get more people outside with gear that lasts, is easy to repair and respects the places we love.",
-    f_about_p: "Outdoor clothing and gear built to last, for people who love the wild."
+    f_about_p: "Outdoor clothing and gear built to last, for people who love the wild.",
+    title_cart: "Your Cart - Outland", cart_h: "Your cart", cart_sub: "Review your items before you order.",
+    cart_empty_t: "Your cart is empty", cart_empty_d: "Add something from our shop and it will show up here.",
+    cart_continue: "Continue shopping", cart_remove: "Remove", cart_clear: "Empty cart",
+    cart_summary_h: "Order summary", cart_subtotal: "Subtotal", cart_shipping: "Shipping", cart_free: "Free", cart_total: "Total",
+    cart_ship_note: "Free shipping on orders of {n} or more.", cart_checkout: "Place order",
+    cart_plus: "Increase quantity", cart_minus: "Decrease quantity",
+    cart_need_login: "Please sign in to place your order.",
+    cart_ordered: "Thank you {name}! Your order was placed (demo, no real payment).",
+        title_product: "Product - Outland", pd_related: "You may also like",
+    pd_missing: "Sorry, we could not find this product.", pd_back_shop: "Back to the shop"
   },
 
   ar: {
@@ -212,7 +222,17 @@ const I18N = {
     about_story_p1: "بدأت أوتلاند عام 2024 حين لم يجد ثلاثة أصدقاء يقضون كل عطلة أسبوع في الطبيعة معدات صادقة تدوم طويلاً بسعر عادل، فبدأنا نختارها بأنفسنا.",
     about_story_p2: "واليوم نجهّز المتنزهين والمخيّمين ومحبي المغامرات في أنحاء مصر، ونجرّب كل منتج قبل أن نبيعه.",
     about_mission_p: "أن نخرج بعدد أكبر من الناس إلى الطبيعة بمعدات تدوم وسهلة الإصلاح وتحترم الأماكن التي نحبها.",
-    f_about_p: "ملابس ومعدات للهواء الطلق صُنعت لتدوم، لمحبي البراري."
+    f_about_p: "ملابس ومعدات للهواء الطلق صُنعت لتدوم، لمحبي البراري.",
+    title_cart: "سلة المشتريات - أوتلاند", cart_h: "سلة المشتريات", cart_sub: "راجع منتجاتك قبل إتمام الطلب.",
+    cart_empty_t: "سلتك فارغة", cart_empty_d: "أضف منتجاً من المتجر وسيظهر هنا.",
+    cart_continue: "تابع التسوق", cart_remove: "حذف", cart_clear: "إفراغ السلة",
+    cart_summary_h: "ملخص الطلب", cart_subtotal: "المجموع الفرعي", cart_shipping: "الشحن", cart_free: "مجاني", cart_total: "الإجمالي",
+    cart_ship_note: "شحن مجاني للطلبات من {n} فأكثر.", cart_checkout: "إتمام الطلب",
+    cart_plus: "زيادة الكمية", cart_minus: "تقليل الكمية",
+    cart_need_login: "سجّل الدخول أولاً لإتمام الطلب.",
+    cart_ordered: "شكراً يا {name}! تم تسجيل طلبك (تجربة، بدون دفع حقيقي).",
+        title_product: "منتج - أوتلاند", pd_related: "قد يعجبك أيضاً",
+    pd_missing: "عذراً، لم نجد هذا المنتج.", pd_back_shop: "العودة للمتجر"
   }
 };
 
@@ -266,34 +286,212 @@ function applyLanguage(lang) {
 
   const btn = document.getElementById("langBtn");
   if (btn) btn.textContent = t("lang_btn");
+    renderProduct();
+  renderCart();
   updateAuthLink();
 }
 
-/* ---------------- Cart ---------------- */
-function getCart() {
-  try { return JSON.parse(store.get("outland_cart", "[]")) || []; } catch (e) { return []; }
+/* ---------------- Photos: use your own pictures if they exist ----------------
+   Put a file named like the product (example: sweater.jpg) inside the images
+   folder and the site uses it automatically instead of the drawing (.svg).   */
+function upgradePhotos(root) {
+  (root || document).querySelectorAll('img[src$=".svg"]').forEach(img => {
+    const m = img.getAttribute("src").match(/^images\/([\w-]+)\.svg$/);
+    if (!m) return;
+    const exts = ["jpg", "png", "webp"];
+    (function tryNext(i) {
+      if (i >= exts.length) return;
+      const url = "images/" + m[1] + "." + exts[i];
+      const probe = new Image();
+      probe.onload = () => { img.src = url; };
+      probe.onerror = () => tryNext(i + 1);
+      probe.src = url;
+    })(0);
+  });
 }
+
+/* ---------------- Cart ---------------- */
+// Price list (EGP). Keep these equal to the prices written in the product pages.
+const PRODUCTS = {
+  sweater: 2400, fleece: 2100, puffer: 4200, beanie: 350,
+  tent: 3800, sleeping: 2300, stove: 650, headlamp: 480,
+  backpack: 2900, boots: 3300, bottle: 520, poles: 900
+};
+const FREE_SHIP = 2000, SHIP_COST = 60;
+
+// The cart is a list like [{ id: "tent", qty: 2 }]
+function getCart() {
+  let raw;
+  try { raw = JSON.parse(store.get("outland_cart", "[]")) || []; } catch (e) { raw = []; }
+  const map = {};
+  raw.forEach(i => { if (PRODUCTS[i.id]) map[i.id] = (map[i.id] || 0) + (Number(i.qty) || 1); });
+  return Object.keys(map).map(id => ({ id: id, qty: map[id] }));
+}
+function saveCart(cart) {
+  store.set("outland_cart", JSON.stringify(cart));
+  updateCartCount();
+  renderCart();
+}
+function cartItemsCount() { return getCart().reduce((n, i) => n + i.qty, 0); }
+function cartSubtotal() { return getCart().reduce((n, i) => n + i.qty * PRODUCTS[i.id], 0); }
 function updateCartCount() {
   const el = document.getElementById("cartCount");
-  if (el) el.textContent = getCart().length;
+  if (el) el.textContent = cartItemsCount();
 }
+function addToCart(id, n) {
+  n = n || 1;
+  const cart = getCart();
+  const item = cart.find(i => i.id === id);
+  if (item) item.qty += n; else cart.push({ id: id, qty: n });
+  saveCart(cart);
+}
+function changeQty(id, delta) {
+  let cart = getCart();
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  saveCart(cart);
+}
+function removeItem(id) { saveCart(getCart().filter(i => i.id !== id)); }
+
+function renderCart() {
+  const list = document.getElementById("cartItems");
+  if (!list) return;                      // not the cart page
+  const cart = getCart();
+  document.getElementById("cartEmpty").hidden = cart.length > 0;
+  document.getElementById("cartFull").hidden = cart.length === 0;
+  list.innerHTML = cart.map(i => `
+    <div class="cart-row">
+      <img src="images/${i.id}.svg" alt="${t("p_" + i.id)}" width="96" height="72">
+      <div><h3>${t("p_" + i.id)}</h3><div class="unit">${formatPrice(PRODUCTS[i.id])}</div></div>
+      <div class="cart-side">
+        <div class="qty">
+          <button type="button" data-act="dec" data-id="${i.id}" aria-label="${t("cart_minus")}">−</button>
+          <span>${i.qty}</span>
+          <button type="button" data-act="inc" data-id="${i.id}" aria-label="${t("cart_plus")}">+</button>
+        </div>
+        <strong>${formatPrice(i.qty * PRODUCTS[i.id])}</strong>
+        <button type="button" class="link-btn" data-act="del" data-id="${i.id}">${t("cart_remove")}</button>
+      </div>
+    </div>`).join("");
+  upgradePhotos(list);
+  const sub = cartSubtotal();
+  const ship = sub >= FREE_SHIP ? 0 : SHIP_COST;
+  document.getElementById("sumSub").textContent = formatPrice(sub);
+  document.getElementById("sumShip").textContent = ship === 0 ? t("cart_free") : formatPrice(ship);
+  document.getElementById("sumTotal").textContent = formatPrice(sub + ship);
+  document.getElementById("shipNote").textContent = t("cart_ship_note", { n: formatPrice(FREE_SHIP) });
+}
+
 function setupCart() {
   document.querySelectorAll("[data-add]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const cart = getCart();
-      cart.push({ id: btn.dataset.add, price: Number(btn.dataset.priceValue) });
-      store.set("outland_cart", JSON.stringify(cart));
-      updateCartCount();
-      toast(t("added"));
-    });
+    btn.addEventListener("click", () => { addToCart(btn.dataset.add); toast(t("added")); });
   });
   const cartBtn = document.getElementById("cartBtn");
-  if (cartBtn) cartBtn.addEventListener("click", () => {
-    const cart = getCart();
-    const total = cart.reduce((s, i) => s + (i.price || 0), 0);
-    toast(t("cart_summary", { n: cart.length, t: formatPrice(total) }));
+  if (cartBtn) cartBtn.addEventListener("click", () => { window.location.href = "cart.html"; });
+
+  const list = document.getElementById("cartItems");
+  if (list) list.addEventListener("click", e => {
+    const b = e.target.closest("button[data-act]");
+    if (!b) return;
+    if (b.dataset.act === "inc") changeQty(b.dataset.id, 1);
+    else if (b.dataset.act === "dec") changeQty(b.dataset.id, -1);
+    else removeItem(b.dataset.id);
+  });
+  const clearBtn = document.getElementById("clearBtn");
+  if (clearBtn) clearBtn.addEventListener("click", () => saveCart([]));
+  const checkout = document.getElementById("checkoutBtn");
+  if (checkout) checkout.addEventListener("click", () => {
+    const user = currentUser();
+    if (!user) {
+      toast(t("cart_need_login"));
+      setTimeout(() => { window.location.href = "signin.html"; }, 1400);
+      return;
+    }
+    saveCart([]);
+    toast(t("cart_ordered", { name: user }));
   });
   updateCartCount();
+}
+
+/* ---------------- Product details page ---------------- */
+const CATS = {
+  clothing: ["sweater", "fleece", "puffer", "beanie"],
+  camping: ["tent", "sleeping", "stove", "headlamp"],
+  hiking: ["backpack", "boots", "bottle", "poles"]
+};
+let pdQty = 1;
+function categoryOf(id) { return Object.keys(CATS).find(c => CATS[c].includes(id)); }
+
+function renderProduct() {
+  const box = document.getElementById("pdBox");
+  if (!box) return;                        // not the product page
+  const id = new URLSearchParams(window.location.search).get("id");
+  const ok = !!PRODUCTS[id];
+  box.hidden = !ok;
+  document.getElementById("pdMissing").hidden = ok;
+  document.getElementById("pdRelatedWrap").hidden = !ok;
+  const crumb = document.getElementById("pdCrumb");
+  if (!ok) { crumb.innerHTML = `<a href="index.html">${t("breadcrumb_home")}</a>`; return; }
+
+  const cat = categoryOf(id);
+  const name = t("p_" + id);
+  document.title = name + " - Outland";
+  crumb.innerHTML = `<a href="index.html">${t("breadcrumb_home")}</a> / <a href="${cat}.html">${t("nav_" + cat)}</a> / ${name}`;
+  const img = document.getElementById("pdImg");
+  img.src = "images/" + id + ".svg";
+  img.alt = name;
+  document.getElementById("pdName").textContent = name;
+  document.getElementById("pdDesc").textContent = t("p_" + id + "_d");
+  document.getElementById("pdPrice").textContent = formatPrice(PRODUCTS[id]);
+  document.getElementById("pdQty").textContent = pdQty;
+  upgradePhotos(box);
+
+  const related = document.getElementById("pdRelated");
+  related.innerHTML = CATS[cat].filter(x => x !== id).map(x => `
+    <a class="card category-card" href="product.html?id=${x}">
+      <img src="images/${x}.svg" alt="${t("p_" + x)}" width="600" height="450" loading="lazy">
+      <div class="card-body"><h3>${t("p_" + x)}</h3><span class="price">${formatPrice(PRODUCTS[x])}</span></div>
+    </a>`).join("");
+  upgradePhotos(related);
+}
+
+function setupProduct() {
+  const add = document.getElementById("pdAdd");
+  if (!add) return;
+  const getId = () => new URLSearchParams(window.location.search).get("id");
+  document.getElementById("pdPlus").addEventListener("click", () => {
+    pdQty = Math.min(pdQty + 1, 20);
+    document.getElementById("pdQty").textContent = pdQty;
+  });
+  document.getElementById("pdMinus").addEventListener("click", () => {
+    pdQty = Math.max(pdQty - 1, 1);
+    document.getElementById("pdQty").textContent = pdQty;
+  });
+  add.addEventListener("click", () => {
+    if (PRODUCTS[getId()]) { addToCart(getId(), pdQty); toast(t("added")); }
+  });
+}
+
+// On the shop pages: make each product's picture and name a link to its page
+function setupCardLinks() {
+  document.querySelectorAll(".card").forEach(card => {
+    const btn = card.querySelector("[data-add]");
+    const img = card.querySelector("img");
+    const h3 = card.querySelector("h3[data-i18n]");
+    if (!btn || !img || !h3) return;
+    const link = "product.html?id=" + btn.dataset.add;
+    const a1 = document.createElement("a");
+    a1.href = link;
+    img.parentNode.insertBefore(a1, img);
+    a1.appendChild(img);
+    const a2 = document.createElement("a");
+    a2.href = link;
+    a2.dataset.i18n = h3.dataset.i18n;
+    h3.removeAttribute("data-i18n");
+    h3.appendChild(a2);
+  });
 }
 
 /* ---------------- Auth state in nav ---------------- */
@@ -474,6 +672,9 @@ document.addEventListener("DOMContentLoaded", () => {
   setupMenu();
   setupAuthLink();
   setupCart();
+    setupProduct();
+  setupCardLinks();
   setupForms();
   applyLanguage(currentLang);
+  upgradePhotos(document);
 });

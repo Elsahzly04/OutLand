@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Outland - outdoor clothing and gear / أوتلاند - ملابس ومعدات الهواء الطلق">
+<title data-i18n="title_product">Outland</title>
+<link rel="icon" href="images/hero.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip"></a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Outland"><span class="dot"></span> Outland</a>
+    <nav aria-label="Main">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-i18n="nav_home"></a></li>
+      <li><a href="clothing.html" data-i18n="nav_clothing"></a></li>
+      <li><a href="camping.html" data-i18n="nav_camping"></a></li>
+      <li><a href="hiking.html" data-i18n="nav_hiking"></a></li>
+      <li><a href="about.html" data-i18n="nav_about"></a></li>
+      <li><a href="contact.html" data-i18n="nav_contact"></a></li>
+      <li><a id="authLink" href="signin.html" data-i18n="nav_signin"></a></li>
+      <li><a href="signup.html" data-i18n="nav_signup"></a></li>
+    </ul>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Change language">العربية</button>
+      <button class="icon-btn" id="cartBtn" type="button" data-i18n-aria="cart_label" aria-label="Cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="container">
+    <p class="pd-crumb" id="pdCrumb"></p>
+    <div id="pdBox" class="pd" hidden>
+      <img id="pdImg" src="images/sweater.svg" alt="" width="600" height="450">
+      <div class="pd-info">
+        <h1 id="pdName"></h1>
+        <p id="pdDesc"></p>
+        <div class="price pd-price" id="pdPrice"></div>
+        <div class="pd-buy">
+          <div class="qty">
+            <button type="button" id="pdMinus" data-i18n-aria="cart_minus" aria-label="-">−</button>
+            <span id="pdQty">1</span>
+            <button type="button" id="pdPlus" data-i18n-aria="cart_plus" aria-label="+">+</button>
+          </div>
+          <button class="btn" id="pdAdd" type="button" data-i18n="add_cart"></button>
+        </div>
+        <p><a href="cart.html" data-i18n="cart_h"></a></p>
+      </div>
+    </div>
+    <div id="pdMissing" class="cart-empty" hidden>
+      <h2 data-i18n="pd_missing"></h2>
+      <a class="btn" href="clothing.html" data-i18n="pd_back_shop"></a>
+    </div>
+    <div id="pdRelatedWrap" hidden>
+      <h2 class="pd-related-h" data-i18n="pd_related"></h2>
+      <div class="cards" id="pdRelated"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h3 data-i18n="f_about_h"></h3><p data-i18n="f_about_p"></p></div>
+      <div><h3 data-i18n="f_links_h"></h3><ul>
+        <li><a href="index.html" data-i18n="nav_home"></a></li>
+        <li><a href="about.html" data-i18n="nav_about"></a></li>
+        <li><a href="contact.html" data-i18n="nav_contact"></a></li>
+        <li><a href="signin.html" data-i18n="nav_signin"></a></li>
+        <li><a href="signup.html" data-i18n="nav_signup"></a></li></ul></div>
+      <div><h3 data-i18n="f_cat_h"></h3><ul>
+        <li><a href="clothing.html" data-i18n="nav_clothing"></a></li>
+        <li><a href="camping.html" data-i18n="nav_camping"></a></li>
+        <li><a href="hiking.html" data-i18n="nav_hiking"></a></li></ul></div>
+      <div><h3 data-i18n="f_contact_h"></h3><ul>
+        <li data-i18n="info_addr"></li><li dir="ltr" data-i18n="info_phone"></li><li>support@outland.example</li></ul></div>
+    </div>
+    <p class="copyright"><span class="copyright-text"></span></p>
+  </div>
+</footer>
+</body>
+</html>
